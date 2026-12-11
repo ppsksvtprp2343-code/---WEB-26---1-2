@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Отчёт</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Вечный огонь</div>
+        <button class="menu-btn" onclick="toggleMenu()">Меню</button>
+        <nav id="menu">
+            <a href="index.html">Главная</a>
+            <a href="indexmodel.html">3D-модель</a>
+            <a href="indexreport.html" class="active">Отчёт</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="box">
+            <h2>Отчёт о работе</h2>
+            <p>Отчёт можно скачать кнопкой. На компьютере он также показан ниже.</p>
+            <a class="btn" href="report.pdf" download>Скачать отчёт</a>
+        </section>
+
+        <embed class="report-frame" src="report.pdf" type="application/pdf">
+
+        <section class="box" id="contact">
+            <h2>Связь</h2>
+            <p>Оставьте свои контакты, и я свяжусь с вами.</p>
+            <form id="contactForm">
+                <label>Имя
+                    <input type="text" id="cname">
+                </label>
+                <label>Телефон или email
+                    <input type="text" id="ccontact">
+                </label>
+                <label>Тема
+                    <select id="ctopic">
+                        <option>Вопрос по сайту</option>
+                        <option>Вопрос по отчёту</option>
+                        <option>Другое</option>
+                    </select>
+                </label>
+                <label>Сообщение
+                    <textarea id="cmessage" rows="4"></textarea>
+                </label>
+                <button type="submit">Отправить</button>
+            </form>
+            <h3>Сохранённые сообщения</h3>
+            <ul id="savedList"></ul>
+            <button type="button" id="clearBtn">Очистить</button>
+        </section>
+    </main>
+
+    <footer>
+        Курсовой проект, 2026
+    </footer>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>

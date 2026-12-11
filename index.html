@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Главная</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Вечный огонь</div>
+        <button class="menu-btn" onclick="toggleMenu()">Меню</button>
+        <nav id="menu">
+            <a href="index.html" class="active">Главная</a>
+            <a href="indexmodel.html">3D-модель</a>
+            <a href="indexreport.html">Отчёт</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="box">
+            <h1>Российские изобретения и памятные объекты</h1>
+            <p>
+                На сайте собраны российские изобретения и 3D-модель мемориала
+                «Вечный огонь» в городе Бор (микрорайон Стекольный). Модель сделана в Blender.
+            </p>
+        </section>
+
+        <section class="box">
+            <h2>Российские изобретения</h2>
+            <label>Поиск по таблице
+                <input type="text" id="search" placeholder="Например: радио">
+            </label>
+            <table id="inventions">
+                <caption>Таблица 1 – Российские изобретения</caption>
+                <thead>
+                    <tr>
+                        <th>Изобретение</th>
+                        <th>Изобретатель</th>
+                        <th>Год</th>
+                        <th>Описание</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Изобретение">Радиосвязь</td>
+                        <td data-label="Изобретатель">А. С. Попов</td>
+                        <td data-label="Год">1895</td>
+                        <td data-label="Описание">Передача и приём сигналов с помощью электромагнитных волн.</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Изобретение">Периодическая система элементов</td>
+                        <td data-label="Изобретатель">Д. И. Менделеев</td>
+                        <td data-label="Год">1869</td>
+                        <td data-label="Описание">Классификация химических элементов по атомной массе и свойствам.</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Изобретение">Лампа накаливания</td>
+                        <td data-label="Изобретатель">А. Н. Лодыгин</td>
+                        <td data-label="Год">1874</td>
+                        <td data-label="Описание">Одна из первых электрических ламп с угольным стержнем.</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Изобретение">Электрическая свеча</td>
+                        <td data-label="Изобретатель">П. Н. Яблочков</td>
+                        <td data-label="Год">1876</td>
+                        <td data-label="Описание">Дуговая лампа без регулятора, применялась для уличного освещения.</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Изобретение">Искусственный спутник Земли</td>
+                        <td data-label="Изобретатель">Коллектив под руководством С. П. Королёва</td>
+                        <td data-label="Год">1957</td>
+                        <td data-label="Описание">Запуск первого в мире спутника 4 октября 1957 года.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="box">
+            <h2>Что есть на сайте</h2>
+            <ul>
+                <li><a href="indexmodel.html">3D-модель</a> - фото памятника, модель из Blender, видео и звук;</li>
+                <li><a href="indexreport.html">Отчёт</a> - пояснительная записка к курсовой работе;</li>
+                <li>форма связи внизу каждой страницы.</li>
+            </ul>
+        </section>
+
+        <section class="box" id="contact">
+            <h2>Связь</h2>
+            <p>Оставьте свои контакты, и я свяжусь с вами.</p>
+            <form id="contactForm">
+                <label>Имя
+                    <input type="text" id="cname">
+                </label>
+                <label>Телефон или email
+                    <input type="text" id="ccontact">
+                </label>
+                <label>Тема
+                    <select id="ctopic">
+                        <option>Вопрос по сайту</option>
+                        <option>Вопрос по отчёту</option>
+                        <option>Другое</option>
+                    </select>
+                </label>
+                <label>Сообщение
+                    <textarea id="cmessage" rows="4"></textarea>
+                </label>
+                <button type="submit">Отправить</button>
+            </form>
+            <h3>Сохранённые сообщения</h3>
+            <ul id="savedList"></ul>
+            <button type="button" id="clearBtn">Очистить</button>
+        </section>
+    </main>
+
+    <footer>
+        Курсовой проект, 2026
+    </footer>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>3D-модель</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Вечный огонь</div>
+        <button class="menu-btn" onclick="toggleMenu()">Меню</button>
+        <nav id="menu">
+            <a href="index.html">Главная</a>
+            <a href="indexmodel.html" class="active">3D-модель</a>
+            <a href="indexreport.html">Отчёт</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="two-col">
+
+            <figure class="media box">
+                <div class="media-view">
+                    <img id="mainPhoto" src="photo1.png" alt="Фото мемориала">
+                    <video id="mainVideo" src="video.mp4" controls style="display: none;"></video>
+                </div>
+                <div class="buttons">
+                    <button onclick="showPhoto('photo1.png')">Фото</button>
+                    <button onclick="showPhoto('photo2.png')">Модель в Blender</button>
+                    <button onclick="showVideo()">Видео</button>
+                </div>
+                <label>Скорость видео
+                    <select id="speed" onchange="setSpeed(this.value)">
+                        <option value="0.5">0.5x</option>
+                        <option value="1" selected>1x</option>
+                        <option value="2">2x</option>
+                    </select>
+                </label>
+            </figure>
+
+            <div class="info">
+                <article class="box">
+                    <h2>О модели</h2>
+                    <p>Модель сделана в Blender для курсового проекта.</p>
+                    <button onclick="toggleInfo('info1')">Подробнее</button>
+                    <div id="info1" class="extra">
+                        В сцене есть постамент, звезда с огнем, плитка и окружение.
+                    </div>
+                </article>
+
+                <article class="box">
+                    <h2>Памятный объект</h2>
+                    <p>Мемориал «Вечный огонь» в городе Бор (микрорайон Стекольный).</p>
+                    <button onclick="toggleInfo('info2')">Подробнее</button>
+                    <div id="info2" class="extra">
+                        Фото, модель и видео переключаются кнопками под экраном.
+                    </div>
+                </article>
+
+                <aside class="box">
+                    <h2>Звук прямо с поля битвы</h2>
+                    <audio controls src="audio.mp3"></audio>
+                </aside>
+            </div>
+
+        </div>
+
+        <section class="box" id="contact">
+            <h2>Связь</h2>
+            <p>Оставьте свои контакты, и я свяжусь с вами.</p>
+            <form id="contactForm">
+                <label>Имя
+                    <input type="text" id="cname">
+                </label>
+                <label>Телефон или email
+                    <input type="text" id="ccontact">
+                </label>
+                <label>Тема
+                    <select id="ctopic">
+                        <option>Вопрос по сайту</option>
+                        <option>Вопрос по отчёту</option>
+                        <option>Другое</option>
+                    </select>
+                </label>
+                <label>Сообщение
+                    <textarea id="cmessage" rows="4"></textarea>
+                </label>
+                <button type="submit">Отправить</button>
+            </form>
+            <h3>Сохранённые сообщения</h3>
+            <ul id="savedList"></ul>
+            <button type="button" id="clearBtn">Очистить</button>
+        </section>
+    </main>
+
+    <footer>
+        Курсовой проект, 2026
+    </footer>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>

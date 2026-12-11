@@ -1,0 +1,354 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f2f2f2;
+    color: #222222;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+header {
+    padding: 15px 30px;
+    background-color: #465765;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+nav a {
+    margin-left: 20px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+h1, h2 {
+    margin-top: 0;
+    color: #2c353d;
+}
+
+.box {
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+}
+
+/* Таблица */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+th, td {
+    height: 35px;
+    padding: 8px 10px;
+    border: 1px solid #999999;
+    text-align: left;
+}
+
+th {
+    background-color: #dde3e8;
+}
+
+/* Кнопки */
+button, .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #465765;
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover, .btn:hover {
+    background-color: #364552;
+}
+
+/* Страница 2 */
+.two-col {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.media {
+    width: 600px;
+    max-width: 100%;
+}
+
+.media-view {
+    height: 400px;
+    background-color: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.media-view img,
+.media-view video {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.buttons {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.info {
+    flex: 1;
+    min-width: 260px;
+}
+
+.extra {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #eeeeee;
+}
+
+/* Страница 3 */
+.report-frame {
+    display: block;
+    width: 100%;
+    height: 750px;
+    margin-bottom: 20px;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+}
+
+footer {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #2b3640;
+    color: #dddddd;
+    font-size: 14px;
+    text-align: center;
+}
+
+footer a {
+    color: #dddddd;
+}
+
+
+/* Кнопка меню (на компьютере скрыта) */
+.menu-btn {
+    display: none;
+}
+
+/* ===== Планшет ===== */
+@media (max-width: 900px) {
+    .media {
+        width: 100%;
+    }
+
+    .info {
+        flex: 1 1 100%;
+    }
+}
+
+/* ===== Телефон: мобильная версия ===== */
+@media (max-width: 700px) {
+    body {
+        font-size: 16px;
+    }
+
+    header {
+        padding: 12px 15px;
+        flex-wrap: wrap;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    /* меню скрыто, открывается по кнопке */
+    nav {
+        display: none;
+        width: 100%;
+        margin-top: 10px;
+        flex-direction: column;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        margin: 0;
+        padding: 14px 5px;
+        border-top: 1px solid #6b7c8a;
+    }
+
+    main {
+        padding: 15px 10px;
+    }
+
+    .box {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    /* большие кнопки на всю ширину */
+    .buttons {
+        flex-direction: column;
+    }
+
+    .buttons button,
+    .btn,
+    .info button {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .media-view {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    /* таблица превращается в список карточек */
+    table,
+    tbody,
+    caption,
+    tr,
+    td {
+        display: block;
+        width: 100%;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tr {
+        margin-bottom: 12px;
+        border: 1px solid #999999;
+    }
+
+    td {
+        height: auto;
+        min-height: 40px;
+        border: none;
+        border-bottom: 1px solid #dddddd;
+    }
+
+    td::before {
+        content: attr(data-label) ": ";
+        font-weight: bold;
+    }
+
+    /* PDF на телефоне не встраиваем — только скачивание */
+    .report-frame {
+        display: none;
+    }
+}
+
+/* Форма связи */
+form label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+form input,
+form textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px;
+    border: 1px solid #999999;
+    background-color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+@media (max-width: 700px) {
+    form button {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+    }
+}
+
+
+/* Семантические теги и новые элементы */
+figure {
+    margin: 0;
+}
+
+caption {
+    margin-bottom: 6px;
+    text-align: left;
+    font-weight: bold;
+}
+
+h3 {
+    color: #2c353d;
+}
+
+select {
+    display: block;
+    margin-top: 4px;
+    padding: 8px;
+    border: 1px solid #999999;
+    background-color: #ffffff;
+    font-size: 16px;
+}
+
+audio {
+    width: 100%;
+}
+
+figure label,
+section > label {
+    display: block;
+    margin: 10px 0;
+}
+
+figure input,
+section > label input {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px;
+    border: 1px solid #999999;
+    font-size: 16px;
+}
+
+#savedList li {
+    margin-bottom: 6px;
+    word-wrap: break-word;
+}
